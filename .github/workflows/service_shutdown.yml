@@ -59,10 +59,10 @@ jobs:
         if: failure()
         uses: nationalarchives/tdr-github-actions/.github/actions/slack-send@5a96b84cf82bce1371168cc31cb89f88cad86763 # v0.0.53
         with:
-          message: ":warning: *Service Shutdown* - ${{ github.event.inputs.service-action }} has failed for environment ${{ github.event.inputs.environment }}"
+          message: ":warning: *Service Shutdown* action - *${{ github.event.inputs.service-action }}* - has failed for environment ${{ github.event.inputs.environment }}"
           slack-url: ${{ secrets.SLACK_WEBHOOK }}
       - name: Send success message for service shutdown
         uses: nationalarchives/tdr-github-actions/.github/actions/slack-send@5a96b84cf82bce1371168cc31cb89f88cad86763 # v0.0.53
         with:
-          message: "*Service Shutdown* - ${{ github.event.inputs.service-action }} has succeeded for ${{ github.event.inputs.environment }}."
+          message: "*Service Shutdown* action - *${{ github.event.inputs.service-action }}* - has succeeded for ${{ github.event.inputs.environment }}."
           slack-url: ${{ secrets.SLACK_WEBHOOK }}
