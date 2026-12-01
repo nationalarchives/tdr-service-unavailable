@@ -3,7 +3,7 @@ from bottle import default_app, template, static_file, route, response
 
 app = default_app()
 
-lambda_handler = make_lambda_handler(app)
+lambda_handler = make_lambda_handler(app, binary_support=True)
 
 
 def service_unavailable():

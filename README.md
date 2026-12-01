@@ -8,7 +8,7 @@ This is split into the following sections.
 
 `css-src/` The sass files used to build the css. This is copied from the front end
 
-`static/` The two images we need and also holds the css file once built.
+`static/` The images we need (including the Christmas shutdown image) and also holds the css file once built.
 
 `test/` The python tests
 

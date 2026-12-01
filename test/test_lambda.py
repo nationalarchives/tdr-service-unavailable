@@ -1,3 +1,4 @@
+from base64 import b64decode
 from app import lambda_handler
 
 
@@ -6,7 +7,7 @@ def test_root_returns_html():
         "httpMethod": "GET",
         "path": "/"
     }
-    assert "Sorry, the service is unavailable" in lambda_handler(event, None)['body']
+    assert "Service unavailable over Christmas" in lambda_handler(event, None)['body']
 
 
 def test_url_with_path_returns_html():
@@ -16,7 +17,7 @@ def test_url_with_path_returns_html():
     }
 
     response = lambda_handler(event, None)
-    assert "Sorry, the service is unavailable" in response['body']
+    assert "Service unavailable over Christmas" in response['body']
     assert 503 == response['statusCode']
 
 
@@ -27,7 +28,7 @@ def test_static_request_returns_static_file():
     }
 
     response = lambda_handler(event, None)
-    assert "<svg version=" in response['body']
+    assert "<svg version=" in b64decode(response["body"]).decode("utf-8")
     assert response['statusCode'] == 200
 
 
@@ -38,7 +39,7 @@ def test_post_with_path_returns_html():
     }
 
     response = lambda_handler(event, None)
-    assert "Sorry, the service is unavailable" in response['body']
+    assert "Service unavailable over Christmas" in response['body']
     assert response['statusCode'] == 503
 
 
@@ -48,5 +49,18 @@ def test_root_post_returns_html():
         "path": "/"
     }
     response = lambda_handler(event, None)
-    assert "Sorry, the service is unavailable" in response['body']
+    assert "Service unavailable over Christmas" in response['body']
     assert response['statusCode'] == 503
+
+
+def test_christmas_image_is_served():
+    event = {
+        "httpMethod": "GET",
+        "path": "/static/christmas-1903-4.jpg"
+    }
+
+    response = lambda_handler(event, None)
+    assert response['statusCode'] == 200
+    assert response['headers']['Content-Type'] == 'image/jpeg'
+    assert response['isBase64Encoded']
+    assert b64decode(response['body']) == open('static/christmas-1903-4.jpg', 'rb').read()
