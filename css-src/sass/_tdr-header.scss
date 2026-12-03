@@ -1,0 +1,78 @@
+// Black header with the square TNA logo, matching the TDR prototype (govuk-frontend v5 style header)
+
+.tdr-header {
+  background: govuk-colour("black");
+  border-bottom: 10px solid govuk-colour("white");
+}
+
+.tdr-header__container {
+  display: flex;
+  align-items: flex-end;
+  position: relative;
+  margin-bottom: -10px;
+  padding-top: 10px;
+  border-bottom: 10px solid $govuk-brand-colour;
+}
+
+.tdr-header__logo {
+  flex: none;
+  width: 5rem;
+  height: 5rem;
+  margin-bottom: 10px;
+}
+
+.tdr-header__homepage-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: govuk-colour("white");
+
+  &:link,
+  &:visited {
+    color: govuk-colour("white");
+  }
+
+  &:hover,
+  &:active,
+  &:focus {
+    outline: 5px solid govuk-colour("white");
+    outline-offset: 2px;
+  }
+}
+
+.tdr-header__logo-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.tdr-header__content {
+  margin-left: govuk-spacing(4);
+  margin-bottom: 10px;
+}
+
+.tdr-header__service-name {
+  @include govuk-font($size: 24, $weight: bold);
+  text-decoration: none;
+
+  &:link,
+  &:visited {
+    color: govuk-colour("white");
+    text-decoration: none;
+  }
+
+  &:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+  }
+
+  &:focus {
+    @include govuk-focused-text;
+  }
+}
+
+@media print {
+  .tdr-header {
+    background: transparent;
+  }
+}
