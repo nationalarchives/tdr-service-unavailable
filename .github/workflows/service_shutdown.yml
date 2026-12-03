@@ -39,7 +39,7 @@ jobs:
           with open(os.environ["GITHUB_OUTPUT"], "a") as output:
               print(f"role-name=TDRGithubActionsDeployServiceUnavailableRole{environment.title()}", file=output)
       - name: Configure AWS credentials
-        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
         with:
           role-to-assume: arn:aws:iam::${{ secrets.ACCOUNT_NUMBER }}:role/${{ steps.role.outputs.role-name }}
           aws-region: eu-west-2
@@ -57,12 +57,12 @@ jobs:
             --service_action "$SERVICE_ACTION"
       - name: Send failure message
         if: failure()
-        uses: nationalarchives/tdr-github-actions/.github/actions/slack-send@5a96b84cf82bce1371168cc31cb89f88cad86763 # v0.0.53
+        uses: nationalarchives/tdr-github-actions/.github/actions/slack-send@4b2753940019ebbed38030f1aca49f0eb123a45e # v0.0.55
         with:
           message: ":warning: *Service Shutdown* action - *${{ github.event.inputs.service-action }}* - has failed for environment ${{ github.event.inputs.environment }}"
           slack-url: ${{ secrets.SLACK_WEBHOOK }}
       - name: Send success message for service shutdown
-        uses: nationalarchives/tdr-github-actions/.github/actions/slack-send@5a96b84cf82bce1371168cc31cb89f88cad86763 # v0.0.53
+        uses: nationalarchives/tdr-github-actions/.github/actions/slack-send@4b2753940019ebbed38030f1aca49f0eb123a45e # v0.0.55
         with:
           message: "*Service Shutdown* action - *${{ github.event.inputs.service-action }}* - has succeeded for ${{ github.event.inputs.environment }}."
           slack-url: ${{ secrets.SLACK_WEBHOOK }}
